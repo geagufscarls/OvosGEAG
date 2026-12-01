@@ -205,20 +205,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function renderTabela() {
-        tabelaDados.innerHTML = '';
-        dadosPragas.forEach((r, i) => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${r.Avaliacao}</td>
-                <td>${r.Transecto}</td>
-                <td>${r.Ponto}</td>
-                <td>${r.Ovo}</td>
-                <td>${r.Condicao}</td>
-                <td><button class="btn-excluir" onclick="excluir(${i})">X</button></td>
-            `;
-            tabelaDados.appendChild(tr);
-        });
-    }
+      function renderTabela() {
+    tabelaDados.innerHTML = '';
+
+    dadosPragas.forEach((r, i) => {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+            <td>${r.Avaliacao}</td>
+            <td>${r.Transecto}</td>
+            <td>${r.Ponto}</td>
+            <td>${r.Praga}</td>
+            <td>${r.Ovo}</td>
+            <td>${r.Condicao}</td>
+            <td>
+                <button class="btn-excluir"
+                    onclick="excluir(${i})">X</button>
+            </td>
+        `;
+
+        tabelaDados.appendChild(tr);
+    });
+}
 
     btnBaixarExcel.onclick = () => {
         if (dadosPragas.length === 0) return;
