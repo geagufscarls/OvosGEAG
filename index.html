@@ -37,12 +37,13 @@
                     <input type="text" id="nomePragueiro" placeholder="Nome">
                 </div>
                 <div class="form-group">
-                    <label for="talhao">Talhão:</label>
-                    <select id="talhao">
-                    <option value="P2-Transição">P2-Transição</option>
-                        <option value="S8-Convencional">S7-Convencional</option>
-                        <option value="S4-B-Organico">S4-B-Organico</option>
-                          <option value="S6">S6</option>
+                    <label for="area">Área:</label>
+                    <select id="area">
+                    <option value="S4a">S4a</option>
+                        <option value="S4b">S4b</option>
+                        <option value="S7">S7</option>
+                          <option value="S9">S9</option>
+                         <option value="P3a">P3a</option>
                        
                     </select>
                 </div>
@@ -51,6 +52,12 @@
                     <select id="cultura">
                         <option value="Soja">Soja</option>
                         <option value="Milho">Milho</option>
+                    </select>
+                    <div class="form-group">
+                    <label for="praga">Praga:</label>
+                    <select id="praga">
+                        <option value="Spodoptera frugiperda">Spodoptera frugiperda</option>
+                        <option value="Euschistus heros">Euschistus heros</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -96,6 +103,7 @@
                         <option value="Predado">Predado</option>
                         <option value="Eclodido">Eclodido</option>         
                         <option value="Danificados">Danificado</option>
+                        <option value="Disturbio Funcional">Disturbio Funcional</option>
                                  <option value="Outros">Outros</option>
                     </select>
                 </div>
@@ -115,6 +123,7 @@
                         <th>Avaliação</th>
                         <th>Transecto</th>
                         <th>Ponto</th>
+                      <th>Praga</th>
                         <th>Ovo Nº</th>
                         <th>Condição</th>
                         <th>Ação</th>
@@ -137,8 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabelaDados = document.getElementById('tabelaDados');
 
     const fNome = document.getElementById('nomePragueiro');
-    const fTalhao = document.getElementById('talhao');
+    const fArea = document.getElementById('area');
     const fCultura = document.getElementById('cultura');
+        const fPraga = document.getElementById('praga);
     const fEstagio = document.getElementById('estagio');
     const fAvaliacao = document.getElementById('navaliacao');
     const fPeriodo = document.getElementById('periodo');
@@ -169,8 +179,9 @@ document.addEventListener('DOMContentLoaded', () => {
             Condicao: fCondicao.value,
             // Dados ocultos na tabela mas presentes no Excel:
             Pragueiro: fNome.value,
-            Talhao: fTalhao.value,
+            Area: farea.value,
             Cultura: fCultura.value,
+            Praga: fPraga.value,
             Estagio: fEstagio.value,
             Periodo: fPeriodo.value,
             Obs: fObs.value,
